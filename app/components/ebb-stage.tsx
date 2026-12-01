@@ -3,10 +3,10 @@ import { useEffect, useRef } from "react";
 import { BetaForm } from "./beta-form";
 
 const SCREENS = [
-  { src: "/ebb/home.jpg", alt: "Ebb home: a line to notice, the week as a band of colour, and today's entry.", depth: 0.9 },
+  { src: "/ebb/home.jpg", alt: "Ebb home: a line to notice, today as a band of colour, and the morning routine.", depth: 0.9 },
   { src: "/ebb/life.jpg", alt: "Ebb's life-is-moving view: each day a strip of colour.", depth: 1.5 },
-  { src: "/ebb/pursuit.jpg", alt: "Ebb pursuit detail: twelve runs, a weekly heatmap and history.", depth: 0.6 },
-  { src: "/ebb/day.jpg", alt: "Ebb day view: decisions kept, focus sessions and a line to remember.", depth: 1.2 },
+  { src: "/ebb/pursuit.jpg", alt: "Ebb pursuit page: Learning Spanish, why it matters, and the last few sessions.", depth: 0.6 },
+  { src: "/ebb/sit.jpg", alt: "Ebb's sit-with-it screen: a breathing circle and a line of your own mindset when a choice is tested.", depth: 1.2 },
 ];
 
 const POINTS = [
