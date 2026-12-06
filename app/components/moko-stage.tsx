@@ -9,7 +9,7 @@ gsap.registerPlugin(ScrollTrigger);
 const STEPS = [
   { n: "01", t: "Isolate", d: "Pull the piano out of the full mix." },
   { n: "02", t: "Vote", d: "Two models disagree. The audio decides." },
-  { n: "03", t: "Teach", d: "Chords, two hands, a key you can reach. Then the real app: try it." },
+  { n: "03", t: "Play", d: "Chords, two hands, a key you can reach. Then play it like a game, on any keyboard." },
 ];
 
 /** Deterministic pseudo-random so the picture is the same every visit. */
@@ -174,7 +174,7 @@ export function MokoStage() {
           ))}
           <p className="metrics-note">Measured on an 18-song test set. Precision first: fewer notes, all right.</p>
         </div>
-        <ul className="chips"><li>Next.js</li><li>TypeScript</li><li>Web Audio</li><li>Python</li><li>FastAPI</li><li>PyTorch</li><li>librosa</li></ul>
+        <ul className="chips"><li>Next.js</li><li>TypeScript</li><li>Web Audio</li><li>Web MIDI</li><li>Python</li><li>FastAPI</li><li>PyTorch</li><li>librosa</li></ul>
       </div>
     </section>
   );
