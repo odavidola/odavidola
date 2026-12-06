@@ -1,44 +1,65 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 /**
- * Moko, running for real: a true phone-landscape viewport (844 by 390), scaled to the frame's width.
- * An embedded app captures the mouse wheel and touch drags, which stalls the page and then makes it jump.
- * So the app stays inert until you choose to use it, and lets go the moment you move away or tap elsewhere.
+ * Moko as it is now: the MiniLab-style controller, captured from the real app on a phone on its
+ * side (844 by 390). The screens cross-fade on their own; the dots pick one and stop the tour.
  */
+const SCREENS = [
+  { src: "/moko/home.jpg", label: "The controller", alt: "Moko's home: a MiniLab-style controller with a screen and encoder, the song's chords on eight pads, and 25 keys labelled with the computer keys that play them." },
+  { src: "/moko/lesson.jpg", label: "A lesson", alt: "A Moko lesson for How to Save a Life: notes fall to the keys, and Moko asks you to play the Bb chord back, left hand D, right hand F." },
+  { src: "/moko/rush.jpg", label: "Key Rush", alt: "Key Rush: the song's tune falls down the lanes to the keys; a 24-note combo, every hit Perfect." },
+  { src: "/moko/free.jpg", label: "Free play", alt: "Free play: the Dm pad held, its chord lit orange across the keys." },
+];
+const EVERY_MS = 3600;
+
 export function LiveApp() {
-  const box = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(0.7);
-  const [active, setActive] = useState(false);
+  const [at, setAt] = useState(0);
+  const [touring, setTouring] = useState(true);
 
   useEffect(() => {
-    const ro = new ResizeObserver(([e]) => setScale(e.contentRect.width / 844));
-    ro.observe(box.current!);
-    return () => ro.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!active) return;
-    const away = (e: Event) => { if (!box.current?.contains(e.target as Node)) setActive(false); };
-    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setActive(false); };
-    document.addEventListener("pointerdown", away);
-    document.addEventListener("keydown", esc);
-    return () => { document.removeEventListener("pointerdown", away); document.removeEventListener("keydown", esc); };
-  }, [active]);
+    if (!touring || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = setInterval(() => setAt((i) => (i + 1) % SCREENS.length), EVERY_MS);
+    return () => clearInterval(id);
+  }, [touring]);
 
   return (
     <figure className="device">
       <div className="device-screen">
-        <div className="device-view" ref={box} onPointerLeave={(e) => { if (e.pointerType === "mouse") setActive(false); }}>
-          <iframe src="https://mokopiano.vercel.app" title="Moko, running live" loading="lazy" allow="autoplay" style={{ transform: `scale(${scale})`, pointerEvents: active ? "auto" : "none" }} tabIndex={active ? 0 : -1} />
-          {!active && (
-            <button type="button" className="device-gate" onClick={() => setActive(true)}>
-              <span>Click to try it</span>
-            </button>
-          )}
+        <div className="device-view">
+          {SCREENS.map((s, i) => (
+            <img
+              key={s.src}
+              className="device-shot"
+              data-on={i === at ? "true" : "false"}
+              src={s.src}
+              srcSet={`${s.src.replace(".jpg", "-sm.jpg")} 844w, ${s.src} 1688w`}
+              sizes="(max-width: 900px) 100vw, 50vw"
+              alt={s.alt}
+              aria-hidden={i !== at}
+              width={1688}
+              height={780}
+              loading={i === 0 ? "eager" : "lazy"}
+              decoding="async"
+            />
+          ))}
         </div>
       </div>
-      <figcaption className="mono">{active ? "Live. Move away or press Esc to keep scrolling." : "Live. This is the real app, not a mock-up."}</figcaption>
+      <figcaption className="device-tour">
+        <span className="mono">{SCREENS[at].label}</span>
+        <span className="device-dots" role="tablist" aria-label="Moko screens">
+          {SCREENS.map((s, i) => (
+            <button
+              key={s.src}
+              type="button"
+              role="tab"
+              aria-selected={i === at}
+              aria-label={s.label}
+              onClick={() => { setAt(i); setTouring(false); }}
+            />
+          ))}
+        </span>
+      </figcaption>
     </figure>
   );
 }
