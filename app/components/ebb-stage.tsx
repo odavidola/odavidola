@@ -3,9 +3,9 @@ import { useEffect, useRef } from "react";
 import { BetaForm } from "./beta-form";
 
 const SCREENS = [
-  { src: "/ebb/home.jpg", alt: "Ebb home: a line to notice, today as a band of colour, and the morning routine.", depth: 0.9 },
-  { src: "/ebb/life.jpg", alt: "Ebb's life-is-moving view: each day a strip of colour.", depth: 1.5 },
-  { src: "/ebb/pursuit.jpg", alt: "Ebb pursuit page: Learning Spanish, why it matters, and the last few sessions.", depth: 0.6 },
+  { src: "/ebb/home.jpg", alt: "Ebb home: a line to notice, today as a band of colour, and the last thing you wrote.", depth: 0.9 },
+  { src: "/ebb/life.jpg", alt: "Ebb's life-is-moving view: each pursuit as twelve weeks of colour, then milestones with a line of the day.", depth: 1.5 },
+  { src: "/ebb/journal.jpg", alt: "An Ebb journal entry: a vague feeling underlined, and a prompt to name it in one word.", depth: 0.6 },
   { src: "/ebb/sit.jpg", alt: "Ebb's sit-with-it screen: a breathing circle and a line of your own mindset when a choice is tested.", depth: 1.2 },
 ];
 
