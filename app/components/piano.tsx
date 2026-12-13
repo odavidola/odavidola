@@ -4,7 +4,7 @@ import { audio, pluck, prefetchPiano, warmPiano } from "@/lib/audio-bus";
 
 /**
  * The site's front door: a playable piano. Every key sounds (Web Audio, no samples); five of them are
- * coloured and open a section of the page. It is an enhancement only: every section is ordinary
+ * coloured and open a section of the page when clicked. Playing from the computer keyboard only sounds. It is an enhancement only: every section is ordinary
  * HTML reachable from the header, and nothing here is needed to read the page.
  *
  * "Listen" uses the microphone to hear a note you play or hum and lights the matching key.
@@ -65,13 +65,14 @@ export function Piano({ onPreview }: { onPreview?: (label: string | null) => voi
     history.replaceState(null, "", `#${id}`);
   }, []);
 
-  const press = useCallback((midi: number) => {
+  /** A click or tap on a coloured key opens its section; typing on the computer keyboard only plays. */
+  const press = useCallback((midi: number, navigate = true) => {
     sound(midi);
     setHint(false);
     setDown((s) => new Set(s).add(midi));
     window.setTimeout(() => setDown((s) => { const n = new Set(s); n.delete(midi); return n; }), 180);
     const named = NAMED[midi];
-    if (named) window.setTimeout(() => open(named.id), 260);
+    if (named && navigate) window.setTimeout(() => open(named.id), 260);
   }, [sound, open]);
 
   useEffect(() => {
@@ -80,7 +81,7 @@ export function Piano({ onPreview }: { onPreview?: (label: string | null) => voi
       const t = e.target as HTMLElement;
       if (t.closest("input, textarea, [contenteditable]")) return;
       const midi = KEYMAP[e.key.toLowerCase()];
-      if (midi !== undefined) press(midi);
+      if (midi !== undefined) press(midi, false);
     };
     addEventListener("keydown", onKey);
     return () => removeEventListener("keydown", onKey);
