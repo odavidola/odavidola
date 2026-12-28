@@ -167,14 +167,17 @@ h1, h2, h3, p, ul { margin: 0; padding: 0; }
 .moko-facts { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gutter); }
 .moko-facts li { border-top: 2px solid var(--chalk); padding-top: 12px; font-size: 1.05rem; line-height: 1.35; font-weight: 500; }
 
-/* ── Ebb: its own world. Lilac, serif, the real screens ─ */
+/* ── Ebb: its own world. Lilac, the app's own type (Spectral, Space Mono), the real screens ─ */
 .ebb { background: var(--lilac); padding: 11vh var(--gutter) 12vh; display: grid; grid-template-columns: 1fr 1.1fr; gap: var(--gutter) calc(var(--gutter) * 2); position: relative; overflow: hidden; }
 .ebb-head { align-self: start; position: sticky; top: 16vh; }
 .ebb-head .mono { color: var(--iris); }
-.ebb h2 { font-family: var(--font-serif), Georgia, serif; font-weight: 400; font-size: clamp(4.2rem, 9.2vw, 10rem); line-height: 0.9; letter-spacing: -0.035em; margin: 14px 0 26px; }
+.ebb .mono, .ebb .chips { font-family: var(--font-ebb-mono), monospace; }
+.ebb-points p { font-family: var(--font-ebb-serif), Georgia, serif; }
+.ebb h2 { font-family: var(--font-ebb-dots), var(--font-ebb-mono), monospace; font-weight: 900; font-size: clamp(3.1rem, 6vw, 6.6rem); line-height: 0.95; letter-spacing: -0.02em; margin: 14px 0 26px; }
+.ebb h2 em { font-style: normal; white-space: nowrap; }
 .ebb h2 em { color: var(--iris); }
-.ebb-thesis { font-family: var(--font-serif), Georgia, serif; font-weight: 500; font-size: clamp(1.2rem, 1.7vw, 1.6rem); line-height: 1.25; color: var(--iris); margin-bottom: 18px; }
-.ebb-lede { font-family: var(--font-serif), Georgia, serif; font-size: clamp(1.1rem, 1.45vw, 1.4rem); line-height: 1.35; max-width: 26ch; }
+.ebb-thesis { font-family: var(--font-ebb-serif), Georgia, serif; font-weight: 500; font-size: clamp(1.2rem, 1.7vw, 1.6rem); line-height: 1.25; color: var(--iris); margin-bottom: 18px; }
+.ebb-lede { font-family: var(--font-ebb-serif), Georgia, serif; font-size: clamp(1.1rem, 1.45vw, 1.4rem); line-height: 1.35; max-width: 26ch; }
 .ebb-lede-2 { margin-top: 14px; color: #3a3560; }
 .ebb-cluster { position: relative; height: clamp(700px, 74vw, 1080px); }
 .screen { position: absolute; width: 54%; height: auto; border-radius: 30px; box-shadow: 0 40px 70px -28px rgb(60 40 140 / 0.45), 0 0 0 1px rgb(91 79 196 / 0.12); background: #fff; will-change: translate; }
@@ -184,7 +187,7 @@ h1, h2, h3, p, ul { margin: 0; padding: 0; }
 .s3 { right: -4%; bottom: 14%; rotate: 6deg; z-index: 2; width: 44%; }
 .ebb-points { grid-column: 1 / -1; list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gutter); margin-top: 6vh; }
 .ebb-points li { border-top: 2px solid var(--iris); padding-top: 12px; }
-.ebb-points b { font-family: var(--font-serif), serif; font-weight: 500; font-size: 1.7rem; line-height: 1.08; display: block; margin-bottom: 6px; }
+.ebb-points b { font-family: var(--font-ebb-serif), serif; font-weight: 500; font-size: 1.7rem; line-height: 1.08; display: block; margin-bottom: 6px; }
 .ebb-points p { font-size: 0.95rem; color: var(--iris); }
 .ebb-chips { grid-column: 1 / -1; color: var(--iris); }
 
