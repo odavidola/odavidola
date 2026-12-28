@@ -3,10 +3,10 @@ import { useEffect, useRef } from "react";
 import { BetaForm } from "./beta-form";
 
 const SCREENS = [
-  { src: "/ebb/home.jpg", alt: "Ebb home: a line to notice, today as a band of colour, and the last thing you wrote.", depth: 0.9 },
-  { src: "/ebb/life.jpg", alt: "Ebb's life-is-moving view: each pursuit as twelve weeks of colour, then milestones with a line of the day.", depth: 1.5 },
-  { src: "/ebb/journal.jpg", alt: "An Ebb journal entry: a vague feeling underlined, and a prompt to name it in one word.", depth: 0.6 },
-  { src: "/ebb/sit.jpg", alt: "Ebb's sit-with-it screen: a breathing circle and a line of your own mindset when a choice is tested.", depth: 1.2 },
+  { src: "/ebb/home.jpg", alt: "Ebb's Today: a dotted clock, a line of your own words, what's working, your journal and today as dots of colour.", depth: 0.9 },
+  { src: "/ebb/life.jpg", alt: "Ebb's Life is moving: today's count, the week as dots of colour, a decision still open, and the day's moments by the hour.", depth: 1.5 },
+  { src: "/ebb/journal.jpg", alt: "An Ebb journal entry just saved: how it feels, a milestone to keep, and the pursuit it belongs to.", depth: 0.6 },
+  { src: "/ebb/sit.jpg", alt: "Ebb's Sit with it: a breathing ring while your apps are locked, what to do instead, and I held it.", depth: 1.2 },
 ];
 
 const POINTS = [
