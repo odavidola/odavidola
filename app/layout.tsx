@@ -1,6 +1,6 @@
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
-import { Roboto_Flex, Instrument_Sans, DM_Mono, Newsreader, Spectral, Space_Mono } from "next/font/google";
+import { Roboto_Flex, Instrument_Sans, DM_Mono, Newsreader, Spectral, Space_Mono, Doto } from "next/font/google";
 import React from "react";
 import { Analytics } from "@vercel/analytics/react";
 import { SiteHeader } from "@/app/components/site-header";
@@ -11,6 +11,7 @@ const mono = DM_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--
 const serif = Newsreader({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-serif", display: "swap" });
 // Ebb's own type, as in the app: Spectral for words, Space Mono for labels.
 const ebbSerif = Spectral({ subsets: ["latin"], weight: ["400", "500"], style: ["normal", "italic"], variable: "--font-ebb-serif", display: "swap" });
+const ebbDots = Doto({ subsets: ["latin"], weight: ["700", "900"], variable: "--font-ebb-dots", display: "swap" });
 const ebbMono = Space_Mono({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-ebb-mono", display: "swap" });
 
 const TITLE = "David Olagunju — Senior Engineer & Creator";
@@ -46,7 +47,7 @@ const SPECULATION = { prefetch: [{ where: { href_matches: "/*" }, eagerness: "mo
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable} ${serif.variable} ${ebbSerif.variable} ${ebbMono.variable}`}>
+    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable} ${serif.variable} ${ebbSerif.variable} ${ebbMono.variable} ${ebbDots.variable}`}>
       <body>
         <a href="#moko" className="skip">Skip to the work</a>
         <div className="progress" aria-hidden="true" />
